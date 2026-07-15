@@ -1,0 +1,50 @@
+{
+  "name": "playnexus-sandmap",
+  "version": "2.0.0",
+  "description": "Play Nexus Enhanced Sandmap with Cyan Galaxy UI",
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "npm run compile && electron-builder --win --dir",
+    "start": "electron .",
+    "compile": "tsc && webpack && node -e \"require('fs').mkdirSync('dist/renderer', {recursive: true})\" && node -e \"require('fs').copyFileSync('src/renderer/index.html', 'dist/renderer/index.html')\""
+  },
+  "keywords": [
+    "sandmap",
+    "security",
+    "pentesting"
+  ],
+  "author": "Play Nexus",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "css-loader": "^6.8.1",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "style-loader": "^3.3.3",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "electron-store": "^8.1.0"
+  },
+  "build": {
+    "appId": "com.playnexus.sandmap",
+    "productName": "Play Nexus Sandmap",
+    "win": {
+      "target": "portable"
+    },
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "app": "dist"
+    }
+  }
+}

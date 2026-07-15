@@ -1,0 +1,81 @@
+.app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #0a0e27;
+  color: #00ffff;
+}
+
+.galaxy-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, #00ffff, transparent),
+    radial-gradient(2px 2px at 60% 70%, #00ffff, transparent),
+    radial-gradient(1px 1px at 50% 50%, #00ffff, transparent),
+    radial-gradient(1px 1px at 80% 10%, #00ffff, transparent),
+    radial-gradient(2px 2px at 90% 40%, #00ffff, transparent),
+    radial-gradient(1px 1px at 33% 60%, #00ffff, transparent),
+    radial-gradient(1px 1px at 55% 80%, #00ffff, transparent);
+  background-repeat: repeat;
+  background-size: 200% 200%;
+  animation: starfield 20s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes starfield {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+.nebula {
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  top: -25%;
+  left: -25%;
+  background: 
+    radial-gradient(ellipse at 20% 30%, rgba(0, 255, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 60%);
+  animation: nebula-pulse 15s ease-in-out infinite;
+  filter: blur(60px);
+}
+
+@keyframes nebula-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 20px;
+  padding: 60px 20px 40px 20px;
+  height: calc(100vh - 100px);
+  overflow: hidden;
+}
+
+@media (max-width: 1200px) {
+  .main-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+@import './glass.css';
+
